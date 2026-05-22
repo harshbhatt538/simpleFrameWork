@@ -1,0 +1,29 @@
+{
+  "$schema": "./config_validation_json_schema.json",
+  "MOCK_DATA": {
+    "input": [
+      {
+        "dataframe_name": "mars_calendar",
+        "type_of_input": "file_reader",
+        "file_path": "{ADLS_PATH}/mars_cal.csv",
+        "file_format": "csv",
+        "options": {
+          "header": "true",
+          "inferSchema": "true"
+        }
+      }
+    ],
+    "output": [
+      {
+        "type_of_write": "file_writer",
+        "dataframe_name": "mars_calendar",
+        "insert_type": "overwrite",
+        "write_format": "csv",
+        "write_path": "{OUTPUT_DB}/mock_mars_calendar",
+        "options": {
+          "header": "true"
+        }
+      }
+    ]
+  }
+}

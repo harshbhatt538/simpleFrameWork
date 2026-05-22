@@ -1,0 +1,38 @@
+{
+"T_RAW_SEMANTIC_360_DATA_DIM_GEO_UK": {
+  "input": [
+    {
+      "dataframe_name": "dim_geo_uk",
+      "type_of_input": "file_reader",
+      "file_path": "file:///C:/EIC/Input/semantic_360/UK/dim_geo_uk.csv",
+      "file_format": "csv",
+      "options": {
+        "header": "true",
+        "inferSchema": "true"
+      }
+    }
+  ],
+  "output": [
+  {
+    "type_of_write": "sql",
+    "dataframe_name": "dim_geo_uk_final",
+    "table_name": "base.DIM_GEO",
+    "creds_provider": "databricks",
+    "creds": {
+      "scope_or_kv_name": "LOCAL",
+      "user_name": "user",
+      "password": "password",
+      "url": "url"
+    },
+    "options": {
+      "mode": "append",
+      "numPartitions": 3,
+      "driver": "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+      "batchsize": 1000
+    }
+
+  }
+]
+
+}
+}
